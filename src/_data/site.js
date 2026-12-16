@@ -21,6 +21,8 @@ export default {
   emailContact: "hello@lescoltineurs.com",
   emailPrivatisation: "nicolas@lescoltineurs.com",
   instagram: "https://www.instagram.com/lescoltineurs/",
+  // WhatsApp Business : groupes et privatisations (les réservations restent sur Zenchef).
+  whatsapp: "https://wa.me/33759676304",
   zenchef: {
     reserver: "https://bookings.zenchef.com/results?rid=358317&pid=1001",
     privatiser: "https://bookings.zenchef.com/privatisation?rid=358317&pid=1001",

@@ -45,8 +45,13 @@ export default {
   hasMenu: `${site.url}/menu/`,
   openingHoursSpecification: specs,
   hasMap: site.carte,
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "reservations", telephone: site.telephoneIntl, url: site.zenchef.reserver },
+    { "@type": "ContactPoint", contactType: "groupes et privatisations", url: site.whatsapp, email: site.emailPrivatisation, availableLanguage: ["French", "English"] },
+  ],
   sameAs: [
     site.instagram,
+    site.whatsapp,
     "https://www.facebook.com/Les-Coltineurs-323930461653147/",
     "https://www.thefork.fr/restaurant/les-coltineurs-r847253",
     "https://www.tripadvisor.fr/Restaurant_Review-g187147-d19432343-Reviews-Les_Coltineurs-Paris_Ile_de_France.html",

@@ -27,6 +27,7 @@ export default {
       horairesTexte: "Du mardi au samedi, midi et soir<br>Fermé dimanche et lundi",
       suivre: "Suivez-nous",
       traiteur: "Traiteur : Le Homard Volant",
+      whatsapp: "Nous écrire sur WhatsApp",
       liens: [
         { titre: "Réserver une table", url: "zenchef" },
         { titre: "Privatiser le restaurant", url: "/privatisation/" },
@@ -71,6 +72,7 @@ export default {
       horairesTexte: "Tuesday to Saturday, lunch and dinner<br>Closed Sunday and Monday",
       suivre: "Follow us",
       traiteur: "Catering: Le Homard Volant",
+      whatsapp: "Message us on WhatsApp",
       liens: [
         { titre: "Book a table", url: "zenchef" },
         { titre: "Private events", url: "/en/private-events/" },
