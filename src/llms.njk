@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
 - Adresse : {{ site.adresse.rue | safe }}, {{ site.adresse.codePostal | safe }} {{ site.adresse.ville | safe }}, France. Métro Mirabeau ou Église d'Auteuil (ligne 10), à quelques minutes à pied de la Maison de la Radio.
 - Horaires : {% for h in site.horaires %}{{ h.jour | safe }} {% if h.services.length %}{% for s in h.services %}{{ s[0] | heure | safe }}–{{ s[1] | heure | safe }}{% if not loop.last %} et {% endif %}{% endfor %}{% else %}fermé{% endif %}{% if not loop.last %} ; {% endif %}{% endfor %}.
 - Réservation : en ligne sur {{ site.zenchef.reserver | safe }} ou par téléphone au {{ site.telephone | safe }} ({{ site.telephoneIntl | safe }}).
-- Contact : {{ site.emailContact | safe }}. Privatisation : {{ site.emailPrivatisation | safe }}.
+- Contact : {{ site.emailContact | safe }}. Groupes et privatisations : WhatsApp {{ site.whatsapp | safe }} (le plus simple) ou {{ site.emailPrivatisation | safe }}. Les réservations de table se font sur Zenchef.
 - Cuisine : bistrot français de saison, généreux, avec des associations terre-mer.
 - Vins : uniquement des petits vignerons (agriculture et vinification saines){% if vins.total %}, {{ vins.total | safe }} références à la carte{% endif %}.
 - Privatisation du restaurant entier tous les jours, midi ou soir, à partir de 1 500 €. Traiteur et événements : Le Homard Volant ({{ site.homardVolant | safe }}).
