@@ -1,5 +1,6 @@
 // Données structurées schema.org « Restaurant » (affichées sur la page d'accueil).
 import site from "./site.js";
+import presse from "./presse.js";
 
 const ouvert = site.horaires.filter((h) => h.services.length);
 // Regroupe les jours qui ont les mêmes horaires pour un JSON-LD compact.
@@ -31,7 +32,9 @@ export default {
     addressLocality: site.adresse.ville,
     addressCountry: site.adresse.pays,
   },
-  servesCuisine: ["Française", "Bistrot", "Cuisine de saison"],
+  alternateName: "Restaurant Les Coltineurs",
+  servesCuisine: ["Française", "Bistrot", "Cuisine de saison", "Terre-mer"],
+  keywords: "bistrot, restaurant Paris 16, ris de veau, homard, couteaux, vins de vignerons, privatisation, Maison de la Radio, Auteuil",
   areaServed: "Paris 16e",
   founder: [
     { "@type": "Person", name: "Gabin Jarry", jobTitle: "Chef de cuisine" },
@@ -41,5 +44,23 @@ export default {
   acceptsReservations: site.zenchef.reserver,
   hasMenu: `${site.url}/menu/`,
   openingHoursSpecification: specs,
-  sameAs: [site.instagram],
+  hasMap: site.carte,
+  sameAs: [
+    site.instagram,
+    "https://www.facebook.com/Les-Coltineurs-323930461653147/",
+    "https://www.thefork.fr/restaurant/les-coltineurs-r847253",
+    "https://www.tripadvisor.fr/Restaurant_Review-g187147-d19432343-Reviews-Les_Coltineurs-Paris_Ile_de_France.html",
+    "https://www.pagesjaunes.fr/pros/59445833",
+    "https://www.petitfute.com/v17231-17291-paris-75016/c1165-restaurants/c4-cuisine-francaise/c1-bistrot-brasserie/1938819-les-coltineurs.html",
+    "https://www.privateaser.com/lieu/41520-les-coltineurs",
+  ],
+  // Articles de presse qui parlent du restaurant (même liste que la page /presse/).
+  subjectOf: presse.map((a) => ({
+    "@type": "Article",
+    headline: a.titre,
+    url: a.url,
+    ...(a.date ? { datePublished: a.date } : {}),
+    publisher: { "@type": "Organization", name: a.media },
+    ...(a.auteur ? { author: { "@type": "Person", name: a.auteur } } : {}),
+  })),
 };
