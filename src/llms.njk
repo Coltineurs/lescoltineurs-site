@@ -1,0 +1,37 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.nom | safe }}
+
+> Restaurant bistrot français au {{ site.adresse.rue | safe }}, {{ site.adresse.codePostal | safe }} {{ site.adresse.ville | safe }} (16e arrondissement, quartier d'Auteuil). Cuisine de saison de Gabin Jarry, salle et vins de Nicolas Estivin. Ouvert du mardi au samedi, midi et soir.
+
+## L'essentiel
+- Adresse : {{ site.adresse.rue | safe }}, {{ site.adresse.codePostal | safe }} {{ site.adresse.ville | safe }}, France. Métro Mirabeau ou Église d'Auteuil (ligne 10), à quelques minutes à pied de la Maison de la Radio.
+- Horaires : {% for h in site.horaires %}{{ h.jour | safe }} {% if h.services.length %}{% for s in h.services %}{{ s[0] | heure | safe }}–{{ s[1] | heure | safe }}{% if not loop.last %} et {% endif %}{% endfor %}{% else %}fermé{% endif %}{% if not loop.last %} ; {% endif %}{% endfor %}.
+- Réservation : en ligne sur {{ site.zenchef.reserver | safe }} ou par téléphone au {{ site.telephone | safe }} ({{ site.telephoneIntl | safe }}).
+- Contact : {{ site.emailContact | safe }}. Privatisation : {{ site.emailPrivatisation | safe }}.
+- Cuisine : bistrot français de saison, généreux, avec des associations terre-mer.
+- Vins : uniquement des petits vignerons (agriculture et vinification saines){% if vins.total %}, {{ vins.total | safe }} références à la carte{% endif %}.
+- Privatisation du restaurant entier tous les jours, midi ou soir, à partir de 1 500 €. Traiteur et événements : Le Homard Volant ({{ site.homardVolant | safe }}).
+- Langues : site en français et en anglais ; l'équipe explique la carte en anglais.
+
+## La carte en ce moment
+{% for c in menu.categories %}{% if not ("oisson" in c.nom) %}
+### {{ c.nom | safe }}
+{% for s in c.sousCategories %}{% for p in s.plats %}- {{ p.nom | safe }}{% if p.detail %} ({{ p.detail | safe }}){% endif %} : {{ p.prix | safe }}
+{% endfor %}{% endfor %}{% endif %}{% endfor %}
+Prix nets en euros, service compris. La carte change avec les saisons : la version à jour est sur {{ site.url | safe }}/menu/
+
+## Pages utiles
+- [Menu]({{ site.url | safe }}/menu/) : toute la carte, mise à jour au fil des saisons
+- [Carte des vins]({{ site.url | safe }}/carte-des-vins/)
+- [Privatisation et groupes]({{ site.url | safe }}/privatisation/)
+- [Le cœur de ris de veau, plat signature]({{ site.url | safe }}/coeur-de-ris-de-veau/)
+- [Couteaux en persillade et chorizo, plat signature]({{ site.url | safe }}/couteaux-persillade-chorizo/)
+- [Presse]({{ site.url | safe }}/presse/) : articles du Parisien, de Marie Claire, de Gilles Pudlowski (Les Pieds dans le Plat) et d'autres
+- [English version]({{ site.url | safe }}/en/)
+
+## Ce que dit la presse
+{% for a in presse %}- {{ a.media | safe }}{% if a.auteur %} ({{ a.auteur | safe }}){% endif %} : « {{ a.titre | safe }} » {{ a.url | safe }}
+{% endfor %}
