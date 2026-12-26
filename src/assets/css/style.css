@@ -274,3 +274,14 @@ body, h1, h2, h3, .grand-texte, .pratique strong { font-variant-numeric: lining-
 
 /* Photo de plat (accueil, « La maison ») : cadrage 4/5 */
 .photo-plat img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 18% 55%; }
+
+/* Offre temporaire du réveillon (page /reveillon/ et bandeau d'accueil, à retirer après le 1er janvier 2027) */
+.annonce--evenement { padding: 0.8rem var(--marge); font-size: 0.98rem; }
+.annonce--evenement a { color: var(--creme); text-decoration: none; }
+.annonce--evenement a span { margin-left: 0.4rem; text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; white-space: nowrap; }
+.annonce--evenement a span::after { content: " →"; }
+.carte__intro { text-align: center; color: var(--gris); max-width: 34rem; margin: 0.5rem auto 2rem; }
+.prix-fort { color: var(--vert); font-weight: 600; }
+.plats--menu .plat { grid-template-columns: 1fr auto; }
+.plats--choix .plat { border-bottom: 0; padding: 0.45rem 0; }
+.plats--choix .plat + .plat::before { content: "ou"; grid-column: 1 / -1; text-align: center; font-family: var(--titre); font-style: italic; color: var(--gris); font-size: 1.05rem; margin: 0 0 0.45rem; }
