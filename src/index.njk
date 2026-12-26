@@ -5,6 +5,10 @@ bodyClass: accueil
 description: "Les Coltineurs, bistrot de quartier au 97 avenue de Versailles, Paris 16e (métro Mirabeau). Gabin en cuisine, Nicolas en salle, une carte de saison et des vins de vignerons. Du mardi au samedi."
 jsonld: restaurant
 ---
+{%- if reveillon.actif %}
+<p class="annonce annonce--evenement" data-fin="{{ reveillon.fin }}"><a href="/reveillon/">Réveillon du 31 décembre : menu à 95 € et carte à emporter. <span>Découvrir</span></a></p>
+<script>(function(){var b=document.currentScript.previousElementSibling;if(Date.now()>=new Date(b.dataset.fin).getTime())b.remove();})();</script>
+{%- endif %}
 <section class="hero">
   <div class="hero__image">
     {% image "salle-coltineurs.jpg", "La salle des Coltineurs : banquette en velours vert, tables en bois, cadres anciens aux murs et sol en mosaïque", "100vw", [640, 1080, 1600, 2400], "eager" %}
