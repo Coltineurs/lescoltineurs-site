@@ -8,6 +8,10 @@ title: French bistro in Paris 16th, near the Eiffel Tower
 description: "Les Coltineurs, a neighbourhood French bistro at 97 avenue de Versailles, Paris 16th (metro Mirabeau), near the Eiffel Tower. Seasonal cooking by Gabin, wines from small growers chosen by Gabin and Nicolas."
 jsonld: restaurant
 ---
+{%- if reveillon.actif %}
+<p class="annonce annonce--evenement" data-fin="{{ reveillon.fin }}"><a href="/en/new-years-eve/">New Year's Eve: set menu at €95 and takeaway menu. <span>Discover</span></a></p>
+<script>(function(){var b=document.currentScript.previousElementSibling;if(Date.now()>=new Date(b.dataset.fin).getTime())b.remove();})();</script>
+{%- endif %}
 <section class="hero">
   <div class="hero__image">
     {% image "salle-coltineurs.jpg", "The dining room at Les Coltineurs: green velvet banquette, wooden tables, old framed pictures and a mosaic floor", "100vw", [640, 1080, 1600, 2400], "eager" %}
